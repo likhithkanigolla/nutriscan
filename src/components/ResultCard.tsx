@@ -1,14 +1,13 @@
 import React from 'react';
 import type { AnalysisResult } from '../types/analysis';
+import { ALLOWED_ALLERGENS } from '../types/analysis';
 
 interface ResultCardProps {
     result: AnalysisResult;
 }
 
 const ResultCard: React.FC<ResultCardProps> = ({ result }) => {
-    const allAllergens = [
-        'peanuts', 'tree nuts', 'milk', 'eggs', 'soy', 'wheat', 'fish', 'shellfish'
-    ];
+    const allAllergens = ALLOWED_ALLERGENS;
 
     const detectedAllergens = result.allergens.map((a) => a.toLowerCase());
 
@@ -52,7 +51,7 @@ const ResultCard: React.FC<ResultCardProps> = ({ result }) => {
                                     }`}
                                 aria-label={`${allergen} ${isDetected ? 'detected' : 'clear'}`}
                             >
-                                {allergen.charAt(0).toUpperCase() + allergen.slice(1)} {isDetected && '⚠️'}
+                                {allergen.charAt(0).toUpperCase() + allergen.slice(1)}: {isDetected ? 'Detected' : 'Clear'}
                             </span>
                         );
                     })}
@@ -67,7 +66,7 @@ const ResultCard: React.FC<ResultCardProps> = ({ result }) => {
                         <span>Score: {result.nova_score > 0 ? result.nova_score : 'N/A'}</span>
                         <span>{novaScoreLabel}</span>
                     </div>
-                    <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3" role="meter" aria-valuenow={result.nova_score} aria-valuemin={1} aria-valuemax={4}>
+                    <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-3" role="meter" aria-label="NOVA processing score" aria-valuenow={result.nova_score} aria-valuemin={0} aria-valuemax={4}>
                         <div
                             className={`h-3 rounded-full ${getNovaColor(result.nova_score)} transition-all duration-500`}
                             style={{ width: `${Math.max((result.nova_score / 4) * 100, 10)}%` }}

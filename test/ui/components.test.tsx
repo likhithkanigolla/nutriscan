@@ -1,7 +1,29 @@
-import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent, renderHook } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import UploadZone from '../../src/components/UploadZone';
 import ResultCard from '../../src/components/ResultCard';
+
+
+vi.mock('browser-image-compression', () => ({
+    default: vi.fn(async (file: File) => file),
+}));
+
+class MockFileReader {
+    public result: string | ArrayBuffer | null = null;
+
+    public onloadend: null | (() => void) = null;
+
+    readAsDataURL(file: Blob): void {
+        this.result = `data:${file.type};base64,mockbase64`;
+        if (this.onloadend) {
+            this.onloadend();
+        }
+    }
+}
+
+beforeEach(() => {
+    vi.stubGlobal('FileReader', MockFileReader as unknown as typeof FileReader);
+});
 
 // 1. Vitest: test ResultCard renders all 4 NOVA score levels correctly
 describe('ResultCard Component', () => {
@@ -16,7 +38,7 @@ describe('ResultCard Component', () => {
                 verdict: 'Good'
             };
 
-            const { container, unmount } = render(<ResultCard result={mockResult} />);
+            const { unmount } = render(<ResultCard result={mockResult} />);
             const meter = screen.getByRole('meter');
             expect(meter).toHaveAttribute('aria-valuenow', score.toString());
 
@@ -34,20 +56,37 @@ describe('ResultCard Component', () => {
     });
 });
 
-// 2. Vitest: test UploadZone rejects files >4MB
 describe('UploadZone Component', () => {
+    it('renders upload trigger', () => {
+        const onSelect = vi.fn();
+        render(<UploadZone isLoading={false} onSelect={onSelect} />);
+
+        expect(screen.getByRole('button', { name: 'Upload a food label image' })).toBeInTheDocument();
+    });
+
+    it('accepts a valid PNG file and emits payload', async () => {
+        const onSelect = vi.fn();
+        render(<UploadZone isLoading={false} onSelect={onSelect} />);
+
+        const validFile = new File(['small-file-content'], 'label.png', { type: 'image/png' });
+        const input = document.querySelector('input[type="file"]') as HTMLInputElement;
+        fireEvent.change(input, { target: { files: [validFile] } });
+
+        await waitFor(() => {
+            expect(onSelect).toHaveBeenCalledWith({ image: 'mockbase64', mimeType: 'image/png' });
+        });
+    });
+
     it('displays an error if the uploaded file is larger than 4MB', () => {
-        const onUpload = vi.fn();
-        render(<UploadZone isLoading={false} onUpload={onUpload} />);
+        const onSelect = vi.fn();
+        render(<UploadZone isLoading={false} onSelect={onSelect} />);
 
-        // Create a mock large file
-        const largeFile = new File(['x'.repeat(4.1 * 1024 * 1024)], 'large.png', { type: 'image/png' });
+        const largeFile = new File([new Uint8Array((4 * 1024 * 1024) + 1)], 'large.png', { type: 'image/png' });
 
-        // Find the input
         const input = document.querySelector('input[type="file"]') as HTMLInputElement;
         fireEvent.change(input, { target: { files: [largeFile] } });
 
-        // Expect an error text to show up
         expect(screen.getByText('Image must be under 4MB.')).toBeInTheDocument();
+        expect(onSelect).not.toHaveBeenCalled();
     });
 });

@@ -1,56 +1,57 @@
 import { useState } from 'react';
-import type { AnalysisResult } from '../types/analysis';
-import { getFunctions, httpsCallable } from 'firebase/functions';
-import { initializeApp } from 'firebase/app';
+import { getApp, getApps, initializeApp } from 'firebase/app';
+import { connectFunctionsEmulator, getFunctions, httpsCallable } from 'firebase/functions';
+import type { AnalysisResult, AnalyzePayload } from '../types/analysis';
 
-// Since we are deploying to Firebase hosting, the app config may be inferred.
-// For local testing, ensure emulators are handled or you provide config.
 const firebaseConfig = {
-    // Config would usually go here, but using default init.
-    // Actually, keeping simple auto-init or placeholder. 
-    // In real projects, users add their config.
+    apiKey: import.meta.env.VITE_FIREBASE_API_KEY ?? 'placeholder',
+    authDomain: import.meta.env.VITE_FIREBASE_AUTH_DOMAIN ?? 'placeholder.firebaseapp.com',
+    projectId: import.meta.env.VITE_FIREBASE_PROJECT_ID ?? 'demo-nutriscan',
+    appId: import.meta.env.VITE_FIREBASE_APP_ID ?? 'placeholder',
 };
 
-// Initialize Firebase only once
-let app;
-try {
-    app = initializeApp(firebaseConfig);
-} catch (e) {
-    // Ignore initialized errors
-}
+const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 const functions = getFunctions(app);
 
-// Use emulator if local
 if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
-    import('firebase/functions').then(({ connectFunctionsEmulator }) => {
-        // Check if not already connected
-        try {
-            connectFunctionsEmulator(functions, '127.0.0.1', 5001);
-        } catch (e) { }
-    });
+    try {
+        connectFunctionsEmulator(functions, '127.0.0.1', 5001);
+    } catch {
+        // Emulator can only be connected once.
+    }
 }
 
 export function useAnalyze() {
     const [data, setData] = useState<AnalysisResult | null>(null);
+    const [selectedImage, setSelectedImage] = useState<AnalyzePayload | null>(null);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-    const analyze = async (base64Image: string, mimeType: string) => {
+    const analyze = async (payload: AnalyzePayload) => {
         setIsLoading(true);
         setError(null);
         setData(null);
 
         try {
-            const analyzeLabel = httpsCallable<{ image: string, mimeType: string }, AnalysisResult>(functions, 'analyzeLabel');
-            const response = await analyzeLabel({ image: base64Image, mimeType });
+            const analyzeLabel = httpsCallable<AnalyzePayload, AnalysisResult>(functions, 'analyzeLabel');
+            const response = await analyzeLabel(payload);
             setData(response.data);
-        } catch (err: any) {
-            console.error(err);
-            setError(err.message || 'An error occurred during analysis. Please try again.');
+        } catch (errorValue) {
+            const message = errorValue instanceof Error
+                ? errorValue.message
+                : 'An error occurred during analysis. Please try again.';
+            setError(message);
         } finally {
             setIsLoading(false);
         }
     };
 
-    return { data, isLoading, error, analyze };
+    return {
+        data,
+        selectedImage,
+        setSelectedImage,
+        isLoading,
+        error,
+        analyze,
+    };
 }

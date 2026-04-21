@@ -1,13 +1,17 @@
 import React, { useRef, useState } from 'react';
 import imageCompression from 'browser-image-compression';
+import type { AnalyzePayload } from '../types/analysis';
 
 interface UploadZoneProps {
-    onUpload: (base64Image: string, mimeType: string) => void;
+    onSelect: (payload: AnalyzePayload) => void;
     isLoading: boolean;
 }
 
-const UploadZone: React.FC<UploadZoneProps> = ({ onUpload, isLoading }) => {
+const MAX_IMAGE_BYTES = 4 * 1024 * 1024;
+
+const UploadZone: React.FC<UploadZoneProps> = ({ onSelect, isLoading }) => {
     const [error, setError] = useState<string | null>(null);
+    const [previewUrl, setPreviewUrl] = useState<string | null>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
 
     const handleFile = async (file: File) => {
@@ -16,7 +20,8 @@ const UploadZone: React.FC<UploadZoneProps> = ({ onUpload, isLoading }) => {
             setError('Only JPEG or PNG images are accepted.');
             return;
         }
-        if (file.size > 4 * 1024 * 1024) {
+
+        if (file.size > MAX_IMAGE_BYTES) {
             setError('Image must be under 4MB.');
             return;
         }
@@ -31,26 +36,34 @@ const UploadZone: React.FC<UploadZoneProps> = ({ onUpload, isLoading }) => {
             const compressedFile = await imageCompression(file, options);
             const reader = new FileReader();
             reader.onloadend = () => {
-                const base64String = (reader.result as string).split(',')[1];
-                onUpload(base64String, compressedFile.type);
+                const fileContent = reader.result;
+                if (typeof fileContent !== 'string' || !fileContent.includes(',')) {
+                    setError('Failed to read image data. Try another file.');
+                    return;
+                }
+                const base64String = fileContent.split(',')[1];
+                setPreviewUrl(fileContent);
+                onSelect({ image: base64String, mimeType: compressedFile.type as 'image/jpeg' | 'image/png' });
             };
             reader.readAsDataURL(compressedFile);
-        } catch (err) {
+        } catch {
             setError('Failed to process image. Try another.');
         }
     };
 
-    const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
-        e.preventDefault();
-        if (isLoading) return;
-        const files = e.dataTransfer.files;
+    const handleDrop = (event: React.DragEvent<HTMLDivElement>) => {
+        event.preventDefault();
+        if (isLoading) {
+            return;
+        }
+        const files = event.dataTransfer.files;
         if (files.length > 0) {
-            handleFile(files[0]);
+            void handleFile(files[0]);
         }
     };
 
-    const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
-        e.preventDefault();
+    const handleDragOver = (event: React.DragEvent<HTMLDivElement>) => {
+        event.preventDefault();
     };
 
     const handleClick = () => {
@@ -59,10 +72,9 @@ const UploadZone: React.FC<UploadZoneProps> = ({ onUpload, isLoading }) => {
         }
     };
 
-    // Keyboard accessibility
-    const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
+    const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
             handleClick();
         }
     };
@@ -73,49 +85,60 @@ const UploadZone: React.FC<UploadZoneProps> = ({ onUpload, isLoading }) => {
                 role="button"
                 tabIndex={0}
                 aria-label="Upload a food label image"
-                className={`w-full p-8 rounded-2xl border-2 border-dashed transition-colors flex flex-col items-center justify-center cursor-pointer ${isLoading
-                        ? 'opacity-50 cursor-not-allowed border-gray-300 dark:border-gray-600 bg-gray-50 dark:bg-gray-800'
-                        : 'border-blue-300 hover:border-blue-500 hover:bg-blue-50 dark:border-blue-700 dark:hover:border-blue-500 dark:focus:ring-2 focus:ring-blue-500 outline-none'
-                    }`}
+                className={`w-full rounded-2xl border-2 border-dashed p-8 text-center transition-colors ${isLoading
+                    ? 'cursor-not-allowed border-slate-300 bg-slate-100 opacity-60 dark:border-slate-600 dark:bg-slate-800'
+                    : 'cursor-pointer border-emerald-500/50 bg-white/80 hover:border-emerald-500 hover:bg-emerald-50 focus:ring-2 focus:ring-emerald-500 focus:outline-none dark:border-emerald-400/50 dark:bg-slate-900/70 dark:hover:bg-slate-900'
+                }`}
                 onDrop={handleDrop}
                 onDragOver={handleDragOver}
                 onClick={handleClick}
                 onKeyDown={handleKeyDown}
             >
                 <svg
-                    className="w-12 h-12 text-blue-500 mb-4"
+                    className="mx-auto mb-4 h-12 w-12 text-emerald-600 dark:text-emerald-400"
                     fill="none"
                     stroke="currentColor"
                     viewBox="0 0 24 24"
                     xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
                 >
                     <path
                         strokeLinecap="round"
                         strokeLinejoin="round"
                         strokeWidth="2"
                         d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"
-                    ></path>
+                    />
                 </svg>
-                <p className="text-gray-700 dark:text-gray-300 font-medium">
-                    {isLoading ? 'Processing...' : 'Click or drop image here'}
+                <p className="font-semibold text-slate-800 dark:text-slate-100">
+                    {isLoading ? 'Processing your image...' : 'Drop a food label here or click to browse'}
                 </p>
-                <p className="text-sm text-gray-500 mt-2">JPEG or PNG, max 4MB</p>
+                <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">JPEG or PNG, max 4MB</p>
             </div>
 
             <input
                 ref={fileInputRef}
                 type="file"
-                accept="image/jpeg, image/png"
+                accept="image/jpeg,image/png"
                 className="hidden"
-                onChange={(e) => {
-                    if (e.target.files && e.target.files.length > 0) {
-                        handleFile(e.target.files[0]);
+                onChange={(event) => {
+                    const selectedFile = event.target.files?.[0];
+                    if (selectedFile) {
+                        void handleFile(selectedFile);
                     }
                 }}
                 aria-hidden="true"
             />
+
+            {previewUrl && (
+                <img
+                    src={previewUrl}
+                    alt="Selected food label preview"
+                    className="mt-4 max-h-64 w-full rounded-xl border border-slate-200 object-contain dark:border-slate-700"
+                />
+            )}
+
             {error && (
-                <p role="alert" className="mt-2 text-red-600 dark:text-red-400 text-sm">
+                <p role="alert" className="mt-2 text-sm text-red-700 dark:text-red-300">
                     {error}
                 </p>
             )}

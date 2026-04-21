@@ -1,37 +1,77 @@
 # NutriScan
 
-NutriScan is a production-grade, single-page web application that scans a food label photo and instantly returns an allergen report along with a NOVA ultra-processing score.
+NutriScan is a single-page web app that analyzes a food label image and returns a clear allergen summary plus a NOVA processing score. It is built for production deployment on Firebase with a secure serverless backend and typed validation.
 
-## Google Cloud Services Used
-1. **Gemini 2.0 Flash**: Powers our food label understanding using multimodal vision and reasoning to extract allergens, score processing levels, and give diet-friendly verdicts.
-2. **Cloud Functions (gen 2)**: Provides our secure serverless backend, handling API validation and execution.
-3. **Firebase Hosting**: Deploys our frontend assets globally on a fast CDN.
-4. **Secret Manager**: Securely stores the `GEMINI_API_KEY` to prevent leaks. It is exposed to the Cloud Function at runtime.
-5. **Cloud Logging**: Automatically logs our analysis requests passing through the Cloud Function.
+## Google Cloud Services Used and Why
+1. Gemini 2.0 Flash: food label understanding with multimodal vision and reasoning.
+2. Cloud Functions gen 2: secure backend endpoint for input validation and Gemini calls.
+3. Firebase Hosting: global CDN delivery for the React SPA.
+4. Secret Manager: protects the Gemini API key from source control and client exposure.
+5. Cloud Logging: captures request and runtime logs automatically from Cloud Functions.
 
-## Security Note about Secret Manager
-The Gemini API key is *never* committed to this repository. It must be stored in Google Cloud Secret Manager. The Cloud Function securely retrieves it at runtime using Firebase's built-in Secret Manager integration (`secrets: ["GEMINI_API_KEY"]`).
+## Local Development
+1. Install dependencies.
 
-## Quick Start
+```bash
+npm install
+cd functions && npm install && cd ..
+```
 
-### How to Run Locally
-1. Ensure you have the Firebase CLI installed (`npm i -g firebase-tools`).
-2. Run `npm install` in the root directory.
-3. Run `npm install` inside the `functions/` directory.
-4. Set up an emulator secret for local development if needed, or rely on live secrets.
-5. Start local instances using Firebase Emulators:
+2. Configure required environment/secrets.
+
+```bash
+firebase functions:secrets:set GEMINI_API_KEY
+```
+
+Set frontend Firebase values in your local shell or CI environment:
+
+```bash
+VITE_FIREBASE_API_KEY
+VITE_FIREBASE_AUTH_DOMAIN
+VITE_FIREBASE_PROJECT_ID
+VITE_FIREBASE_APP_ID
+```
+
+3. Set a CORS origin for callable requests (Cloud Function runtime environment variable).
+
+```bash
+# PowerShell example for local emulation session:
+$env:HOSTING_ORIGIN="https://YOUR_PROJECT_ID.web.app"
+```
+
+4. Run frontend + emulators.
+
 ```bash
 npm run dev
-# or for full emulation:
 firebase emulators:start
 ```
 
-### How to Run Tests
-The repository uses Vitest for frontend and Jest for backend functions testing.
-```bash
-# Frontend Tests
-npm test
+## Tests
+Run all tests from the root:
 
-# Backend Tests
+```bash
+npm test
+```
+
+Run only UI tests:
+
+```bash
+npm run test:ui
+```
+
+Run only backend tests:
+
+```bash
 cd functions && npm test
 ```
+
+## Deployment
+Build and deploy hosting + functions:
+
+```bash
+npm run build
+firebase deploy --only hosting,functions
+```
+
+## Security Note
+The Gemini API key is never committed in source or .env files. It is stored in Secret Manager and injected at runtime through Cloud Functions secrets (`GEMINI_API_KEY`).
