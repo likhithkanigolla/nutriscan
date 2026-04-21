@@ -1,0 +1,86 @@
+[debug] [2026-04-21T11:00:40.770Z] ----------------------------------------------------------------------
+[debug] [2026-04-21T11:00:40.772Z] Command:       /usr/local/bin/node /usr/local/bin/firebase deploy --only hosting,functions --project demo-nutriscan
+[debug] [2026-04-21T11:00:40.772Z] CLI Version:   13.15.4
+[debug] [2026-04-21T11:00:40.773Z] Platform:      darwin
+[debug] [2026-04-21T11:00:40.773Z] Node Version:  v20.8.1
+[debug] [2026-04-21T11:00:40.773Z] Time:          Tue Apr 21 2026 16:30:40 GMT+0530 (India Standard Time)
+[debug] [2026-04-21T11:00:40.773Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-04-21T11:00:40.830Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-04-21T11:00:40.831Z] > authorizing via signed-in user (likhithkanigolla@gmail.com)
+[debug] [2026-04-21T11:00:40.831Z] [iam] checking project demo-nutriscan for permissions ["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-04-21T11:00:40.832Z] > refreshing access token with scopes: []
+[debug] [2026-04-21T11:00:40.833Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-04-21T11:00:40.833Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-04-21T11:00:41.080Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 400
+[debug] [2026-04-21T11:00:41.080Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-04-21T11:00:41.081Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/demo-nutriscan:testIamPermissions [none]
+[debug] [2026-04-21T11:00:41.081Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/demo-nutriscan:testIamPermissions x-goog-quota-user=projects/demo-nutriscan
+[debug] [2026-04-21T11:00:41.081Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/demo-nutriscan:testIamPermissions {"permissions":["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-04-21T11:00:42.530Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/demo-nutriscan:testIamPermissions 401
+[debug] [2026-04-21T11:00:42.530Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/demo-nutriscan:testIamPermissions {"error":{"code":401,"message":"Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.","status":"UNAUTHENTICATED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"ACCESS_TOKEN_TYPE_UNSUPPORTED","metadata":{"method":"google.cloudresourcemanager.v1.Projects.TestIamPermissions","service":"cloudresourcemanager.googleapis.com"}}]}}
+[debug] [2026-04-21T11:00:42.531Z] [iam] error while checking permissions, command may fail: FirebaseError: HTTP Error: 401, Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.
+[debug] [2026-04-21T11:00:42.531Z] > refreshing access token with scopes: []
+[debug] [2026-04-21T11:00:42.532Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-04-21T11:00:42.532Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-04-21T11:00:42.611Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 400
+[debug] [2026-04-21T11:00:42.611Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-04-21T11:00:42.612Z] >>> [apiv2][query] POST https://iam.googleapis.com/v1/projects/demo-nutriscan/serviceAccounts/demo-nutriscan@appspot.gserviceaccount.com:testIamPermissions [none]
+[debug] [2026-04-21T11:00:42.612Z] >>> [apiv2][body] POST https://iam.googleapis.com/v1/projects/demo-nutriscan/serviceAccounts/demo-nutriscan@appspot.gserviceaccount.com:testIamPermissions {"permissions":["iam.serviceAccounts.actAs"]}
+[debug] [2026-04-21T11:00:44.497Z] <<< [apiv2][status] POST https://iam.googleapis.com/v1/projects/demo-nutriscan/serviceAccounts/demo-nutriscan@appspot.gserviceaccount.com:testIamPermissions 401
+[debug] [2026-04-21T11:00:44.497Z] <<< [apiv2][body] POST https://iam.googleapis.com/v1/projects/demo-nutriscan/serviceAccounts/demo-nutriscan@appspot.gserviceaccount.com:testIamPermissions {"error":{"code":401,"message":"Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.","status":"UNAUTHENTICATED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"ACCESS_TOKEN_TYPE_UNSUPPORTED","metadata":{"method":"google.iam.admin.v1.IAM.TestIamPermissions","service":"iam.googleapis.com"}}]}}
+[debug] [2026-04-21T11:00:44.497Z] [functions] service account IAM check errored, deploy may fail: HTTP Error: 401, Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project. {"name":"FirebaseError","children":[],"context":{"body":{"error":{"code":401,"message":"Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.","status":"UNAUTHENTICATED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"ACCESS_TOKEN_TYPE_UNSUPPORTED","metadata":{"method":"google.iam.admin.v1.IAM.TestIamPermissions","service":"iam.googleapis.com"}}]}},"response":{"statusCode":401}},"exit":1,"message":"HTTP Error: 401, Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.","status":401}
+[debug] [2026-04-21T11:00:44.499Z] > refreshing access token with scopes: []
+[debug] [2026-04-21T11:00:44.502Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-04-21T11:00:44.502Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-04-21T11:00:44.588Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 400
+[debug] [2026-04-21T11:00:44.588Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-04-21T11:00:44.589Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/demo-nutriscan [none]
+[debug] [2026-04-21T11:00:44.843Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/demo-nutriscan 401
+[debug] [2026-04-21T11:00:44.844Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/demo-nutriscan {"error":{"code":401,"message":"Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.","status":"UNAUTHENTICATED"}}
+[debug] [2026-04-21T11:00:44.844Z] HTTP Error: 401, Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.
+[error] 
+[error] Error: Assertion failed: resolving hosting target of a site with no site name or target name. This should have caused an error earlier
+[debug] [2026-04-21T11:03:52.053Z] ----------------------------------------------------------------------
+[debug] [2026-04-21T11:03:52.055Z] Command:       /usr/local/bin/node /usr/local/bin/firebase deploy --only hosting,functions
+[debug] [2026-04-21T11:03:52.056Z] CLI Version:   13.15.4
+[debug] [2026-04-21T11:03:52.056Z] Platform:      darwin
+[debug] [2026-04-21T11:03:52.056Z] Node Version:  v20.8.1
+[debug] [2026-04-21T11:03:52.056Z] Time:          Tue Apr 21 2026 16:33:52 GMT+0530 (India Standard Time)
+[debug] [2026-04-21T11:03:52.056Z] ----------------------------------------------------------------------
+[debug] 
+[debug] [2026-04-21T11:03:52.116Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-04-21T11:03:52.117Z] > authorizing via signed-in user (likhithkanigolla@gmail.com)
+[debug] [2026-04-21T11:03:52.117Z] [iam] checking project nutriscan-amd for permissions ["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get","firebasehosting.sites.update"]
+[debug] [2026-04-21T11:03:52.118Z] > refreshing access token with scopes: []
+[debug] [2026-04-21T11:03:52.119Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-04-21T11:03:52.119Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-04-21T11:03:52.466Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 400
+[debug] [2026-04-21T11:03:52.466Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-04-21T11:03:52.467Z] >>> [apiv2][query] POST https://cloudresourcemanager.googleapis.com/v1/projects/nutriscan-amd:testIamPermissions [none]
+[debug] [2026-04-21T11:03:52.467Z] >>> [apiv2][(partial)header] POST https://cloudresourcemanager.googleapis.com/v1/projects/nutriscan-amd:testIamPermissions x-goog-quota-user=projects/nutriscan-amd
+[debug] [2026-04-21T11:03:52.467Z] >>> [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/nutriscan-amd:testIamPermissions {"permissions":["cloudfunctions.functions.create","cloudfunctions.functions.delete","cloudfunctions.functions.get","cloudfunctions.functions.list","cloudfunctions.functions.update","cloudfunctions.operations.get","firebase.projects.get","firebasehosting.sites.update"]}
+[debug] [2026-04-21T11:03:53.881Z] <<< [apiv2][status] POST https://cloudresourcemanager.googleapis.com/v1/projects/nutriscan-amd:testIamPermissions 401
+[debug] [2026-04-21T11:03:53.882Z] <<< [apiv2][body] POST https://cloudresourcemanager.googleapis.com/v1/projects/nutriscan-amd:testIamPermissions {"error":{"code":401,"message":"Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.","status":"UNAUTHENTICATED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"ACCESS_TOKEN_TYPE_UNSUPPORTED","metadata":{"method":"google.cloudresourcemanager.v1.Projects.TestIamPermissions","service":"cloudresourcemanager.googleapis.com"}}]}}
+[debug] [2026-04-21T11:03:53.882Z] [iam] error while checking permissions, command may fail: FirebaseError: HTTP Error: 401, Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.
+[debug] [2026-04-21T11:03:53.883Z] > refreshing access token with scopes: []
+[debug] [2026-04-21T11:03:53.883Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-04-21T11:03:53.883Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-04-21T11:03:53.958Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 400
+[debug] [2026-04-21T11:03:53.958Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-04-21T11:03:53.958Z] >>> [apiv2][query] POST https://iam.googleapis.com/v1/projects/nutriscan-amd/serviceAccounts/nutriscan-amd@appspot.gserviceaccount.com:testIamPermissions [none]
+[debug] [2026-04-21T11:03:53.958Z] >>> [apiv2][body] POST https://iam.googleapis.com/v1/projects/nutriscan-amd/serviceAccounts/nutriscan-amd@appspot.gserviceaccount.com:testIamPermissions {"permissions":["iam.serviceAccounts.actAs"]}
+[debug] [2026-04-21T11:03:55.463Z] <<< [apiv2][status] POST https://iam.googleapis.com/v1/projects/nutriscan-amd/serviceAccounts/nutriscan-amd@appspot.gserviceaccount.com:testIamPermissions 401
+[debug] [2026-04-21T11:03:55.463Z] <<< [apiv2][body] POST https://iam.googleapis.com/v1/projects/nutriscan-amd/serviceAccounts/nutriscan-amd@appspot.gserviceaccount.com:testIamPermissions {"error":{"code":401,"message":"Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.","status":"UNAUTHENTICATED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"ACCESS_TOKEN_TYPE_UNSUPPORTED","metadata":{"service":"iam.googleapis.com","method":"google.iam.admin.v1.IAM.TestIamPermissions"}}]}}
+[debug] [2026-04-21T11:03:55.463Z] [functions] service account IAM check errored, deploy may fail: HTTP Error: 401, Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project. {"name":"FirebaseError","children":[],"context":{"body":{"error":{"code":401,"message":"Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.","status":"UNAUTHENTICATED","details":[{"@type":"type.googleapis.com/google.rpc.ErrorInfo","reason":"ACCESS_TOKEN_TYPE_UNSUPPORTED","metadata":{"service":"iam.googleapis.com","method":"google.iam.admin.v1.IAM.TestIamPermissions"}}]}},"response":{"statusCode":401}},"exit":1,"message":"HTTP Error: 401, Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.","status":401}
+[debug] [2026-04-21T11:03:55.464Z] > refreshing access token with scopes: []
+[debug] [2026-04-21T11:03:55.464Z] >>> [apiv2][query] POST https://www.googleapis.com/oauth2/v3/token [none]
+[debug] [2026-04-21T11:03:55.464Z] >>> [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-04-21T11:03:55.533Z] <<< [apiv2][status] POST https://www.googleapis.com/oauth2/v3/token 400
+[debug] [2026-04-21T11:03:55.533Z] <<< [apiv2][body] POST https://www.googleapis.com/oauth2/v3/token [omitted]
+[debug] [2026-04-21T11:03:55.534Z] >>> [apiv2][query] GET https://firebase.googleapis.com/v1beta1/projects/nutriscan-amd [none]
+[debug] [2026-04-21T11:03:55.743Z] <<< [apiv2][status] GET https://firebase.googleapis.com/v1beta1/projects/nutriscan-amd 401
+[debug] [2026-04-21T11:03:55.744Z] <<< [apiv2][body] GET https://firebase.googleapis.com/v1beta1/projects/nutriscan-amd {"error":{"code":401,"message":"Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.","status":"UNAUTHENTICATED"}}
+[debug] [2026-04-21T11:03:55.744Z] HTTP Error: 401, Request had invalid authentication credentials. Expected OAuth 2 access token, login cookie or other valid authentication credential. See https://developers.google.com/identity/sign-in/web/devconsole-project.
+[error] 
+[error] Error: Assertion failed: resolving hosting target of a site with no site name or target name. This should have caused an error earlier

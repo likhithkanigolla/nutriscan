@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "nutriscan-amd",
     "public": "dist",
     "ignore": [
       "firebase.json",
